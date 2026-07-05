@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reusable Pricing Card</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.pricing{
+    width:320px;
+    background:#fff;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,.15);
+    text-align:center;
+    transition:.3s;
+}
+
+.pricing:hover{
+    transform:translateY(-5px);
+}
+
+.title{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.price{
+    font-size:22px;
+    color:#28a745;
+    margin-bottom:20px;
+}
+
+.features{
+    list-style:none;
+    margin-bottom:20px;
+}
+
+.features li{
+    padding:10px;
+    border-bottom:1px solid #eee;
+}
+
+.btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#007bff;
+    color:#fff;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#0056b3;
+}
+</style>
+</head>
+<body>
+
+<div id="card-container"></div>
+
+<script>
+function Card(title, price, features){
+    return `
+    <div class="pricing">
+        <h2 class="title">${title}</h2>
+        <p class="price">${price}</p>
+
+        <ul class="features">
+            ${features.map(item=>`<li>${item}</li>`).join("")}
+        </ul>
+
+        <button class="btn">Start Trial</button>
+    </div>
+    `;
+}
+
+document.getElementById("card-container").innerHTML =
+Card(
+    "Basic Plan",
+    "$9.99 / month",
+    [
+        "1 GB Storage",
+        "Basic Support",
+        "All Core Features"
+    ]
+);
+</script>
+
+</body>
+</html>
